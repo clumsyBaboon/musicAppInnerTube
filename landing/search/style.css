@@ -413,6 +413,7 @@ body>.wrapper{
 }
 .artist .albums .album-artist{
     min-width: 270px;
+    width: 270px;
     height: auto;
     box-sizing: border-box;
 }

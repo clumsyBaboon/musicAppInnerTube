@@ -56,6 +56,7 @@ function print(data, state) {
 }
 
 function write(data) {
+    if (app.isPackaged) return;
     fs.writeFileSync(path.join(__dirname, "test1.json"), JSON.stringify(data, null, 2), "utf-8");
 }
 
@@ -695,10 +696,10 @@ ipcMain.on("next", async () => {
     }
 });
 ipcMain.on("prev", async () => {
-    if (nowPlaying > 0 && !waitForNext) {
-        if (currentTime > 10) {
+    if (!waitForNext) {
+        if (currentTime > 10 && nowPlaying >= 0) {
             soundWin.webContents.send("seek-to", 0);
-        } else {
+        } else if (nowPlaying > 0) {
             nowPlaying--;
             await startSong(queue[nowPlaying].id);
         }

@@ -4,6 +4,7 @@ let title;
 let artist;
 let imgHref;
 let duration = 0;
+let volume = 0;
 
 let isNowPlaying = false;
 let isActive = false;
@@ -11,6 +12,43 @@ let isActive = false;
 let stateInterval;
 
 let lastCurrentTime = 0;
+
+let fadeInt = null;
+
+function pauseFade() {
+    if (fadeInt) cancelAnimationFrame(fadeInt);
+    const startVolume = audio.volume;
+    const step = 0.01;
+    let t = 0;
+    function tick() {
+        t = Math.min(t + step, 1);
+        audio.volume = startVolume * (1 - t) * (1 - t);
+        if (t < 1) fadeInt = requestAnimationFrame(tick);
+        else {
+            audio.pause();
+            audio.volume = volume;
+            fadeInt = null;
+        }
+    }
+    fadeInt = requestAnimationFrame(tick);
+}
+function playFade() {
+    if (fadeInt) cancelAnimationFrame(fadeInt);
+    const step = 0.01;
+    let t = 0;
+    audio.volume = 0;
+    audio.play();
+    function tick() {
+        t = Math.min(t + step, 1);
+        audio.volume = volume * t * t;
+        if (t < 1) fadeInt = requestAnimationFrame(tick);
+        else {
+            audio.volume = volume;
+            fadeInt = null;
+        }
+    }
+    fadeInt = requestAnimationFrame(tick);
+}
 
 function sendState() {
     const data = {
@@ -27,7 +65,6 @@ function sendState() {
 window.electronAPI.onStartSong(data => {
     console.log(data);
     const audioPath = `file://${data.filePath}`;
-    isNowPlaying = true;
     isActive = true;
     title = data.title;
     artist = data.author;
@@ -52,13 +89,16 @@ window.electronAPI.onStartSong(data => {
         })
     }
 
-    audio.play().catch(err => console.error(err));
+    if (!isNowPlaying) {
+        playFade();
+        isNowPlaying = true;
+    } else audio.play();
 })
 
 window.electronAPI.onPlayPause(() => {
     if (!isActive) return
-    if (isNowPlaying) audio.pause();
-    else audio.play();
+    if (isNowPlaying) pauseFade();
+    else playFade();
     isNowPlaying = !isNowPlaying;
     sendState();
 })
@@ -66,8 +106,10 @@ window.electronAPI.onPlayPause(() => {
 window.electronAPI.onSetVolume(data => {
     if (data.isVolumeOn) {
         audio.volume = data.value / 100;
+        volume = data.value / 100;
     } else {
         audio.volume = 0;
+        volume = 0;
     }
 })
 
@@ -78,12 +120,12 @@ window.electronAPI.onSeekTo(data => {
 if ("mediaSession" in navigator) {
     navigator.mediaSession.setActionHandler("pause", () => {
         isNowPlaying = false;
-        audio.pause()
+        pauseFade();
         console.log("pause");
     })
     navigator.mediaSession.setActionHandler("play", () => {
         isNowPlaying = true;
-        audio.play()
+        playFade()
         console.log("play");
     })
     navigator.mediaSession.setActionHandler("previoustrack", () => {
