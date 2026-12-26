@@ -1,0 +1,175 @@
+@font-face {
+    font-family: "SF Pro";
+    src: url(../fonts/SF-Pro.ttf);
+}
+:root{
+    --album-photo-decrease: 0vh;
+    --album-photo-size: calc(43vh - var(--album-photo-decrease));
+    --default-album-photo: linear-gradient(to bottom, #ffffff85, #000000a3);
+    --left-position-album-photo: calc((100% - 220px) / 2 - var(--album-photo-size) / 2);
+}
+
+*{
+    margin: 0;
+    user-select: none;
+}
+.titlebar{
+    -webkit-app-region: drag;
+    height: 30px;
+    width: 100%;
+    position: absolute;
+    z-index: 999;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    box-sizing: border-box;
+    background: black;
+    font-family: "SF Pro";
+}
+body>.wrapper{
+    background-color: black;
+    width: 100%;
+    height: 100%;
+    /* width: 1000px; */
+    /* height: 650px; */
+    display: flex;
+}
+.wrapper-coverflow{
+    width: calc(100% - 220px);
+}
+.music-playback-wrapper{
+    width: 100%;
+    height: 100vh;
+    perspective: 1400px;
+    transition: width 700ms;
+    overflow: hidden;
+    position: absolute;
+    box-sizing: border-box;
+    transition: left 600ms, width 600ms;
+    mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
+}
+.album-photo{
+    width: var(--album-photo-size);
+    height: var(--album-photo-size);
+    max-width: 602px;
+    max-height: 602px;
+    background-size: cover;
+    top: 10vh;
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0px 0px 0px 2px rgba(255, 255, 255, 50%), 0px 0px 15px 15px rgba(0, 0, 0, 80%);
+    border-radius: 5px;
+    transition: 
+        transform 600ms,
+        opacity 600ms,
+        z-index 600ms,
+        width 600ms,
+        height 600ms,
+        filter 300ms,
+        left 600ms
+    ;
+    background-image: var(--default-album-photo);
+    cursor: pointer;
+    left: var(--left-position-album-photo);
+}
+.album-photo:hover{
+    filter: brightness(1.2);
+}
+.album-photo:active{
+    filter: brightness(1.8);
+}
+.album-photo::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    height: 100%;
+    background-image: inherit;
+    background-size: cover;
+    transform: scaleY(-1);
+    mask-image: linear-gradient(to top, rgba(255, 255, 255, 50%) 0%, transparent 45%);
+    border-radius: inherit;
+    border: inherit;
+}
+.album-photo::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    height: 100%;
+    backdrop-filter: blur(20px);
+    mask-image: linear-gradient(to bottom, rgba(255, 255, 255, 15%) 0%, black 66%);
+}
+.album-photo::before, .album-photo::after{
+    pointer-events: none;
+}
+
+.pos-4{
+    opacity: 0;
+    transform: translateX(calc(var(--album-photo-size) * -0.6 * 2.6)) translateZ(calc(var(--album-photo-size) * 0.1)) rotateY(55deg) scale(0.2);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    z-index: 6;
+}
+.pos-3{
+    opacity: var(--open-lyrics-opacity);
+    transform: translateX(calc(var(--album-photo-size) * -0.6 * 2.2)) translateZ(calc(var(--album-photo-size) * 0.1)) rotateY(55deg) scale(0.4);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    z-index: 7;
+    /* animation: test 600ms infinite ease-in-out; */
+}
+.pos-2{
+    opacity: var(--open-lyrics-opacity);
+    transform: translateX(calc(var(--album-photo-size) * -0.6 * 1.7)) translateZ(calc(var(--album-photo-size) * 0.1)) rotateY(55deg) scale(0.6);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    z-index: 8;
+}
+.pos-1{
+    opacity: 1;
+    transform: translateX(calc(var(--album-photo-size) * -0.6)) translateZ(calc(var(--album-photo-size) * 0.1)) rotateY(55deg) scale(0.8);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    z-index: 9;
+}
+.pos0{
+    opacity: 1;
+    z-index: 10;
+    transform: translateY(calc(var(--album-photo-size) * 0.05));
+    cursor: auto;
+}
+.pos0:hover{
+    filter: none;
+}
+.pos1{
+    opacity: 1;
+    transform: translateX(calc(var(--album-photo-size) * 0.6)) translateZ(calc(var(--album-photo-size) * 0.1)) rotateY(-55deg) scale(0.8);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    z-index: 9;
+}
+.pos2{
+    opacity: 1;
+    transform: translateX(calc(var(--album-photo-size) * 0.6 * 1.7)) translateZ(calc(var(--album-photo-size) * 0.1)) rotateY(-55deg) scale(0.6);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    z-index: 8;
+}
+.pos3{
+    opacity: var(--open-lyrics-opacity);
+    transform: translateX(calc(var(--album-photo-size) * 0.6 * 2.2)) translateZ(calc(var(--album-photo-size) * 0.1)) rotateY(-55deg) scale(0.4);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    z-index: 7;
+}
+.pos4{
+    opacity: 0;
+    transform: translateX(calc(var(--album-photo-size) * 0.6 * 2.6)) translateZ(calc(var(--album-photo-size) * 0.1)) rotateY(-55deg) scale(0.2);
+    transform-origin: center center;
+    transform-style: preserve-3d;
+    z-index: 6;
+}

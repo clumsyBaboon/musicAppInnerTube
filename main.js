@@ -57,7 +57,7 @@ function print(data, state) {
 
 function write(data) {
     if (app.isPackaged) return;
-    fs.writeFileSync(path.join(__dirname, "test1.json"), JSON.stringify(data, null, 2), "utf-8");
+    fs.writeFileSync(path.join(__dirname, "test.json"), JSON.stringify(data, null, 2), "utf-8");
 }
 
 let win; // Основное окно
@@ -732,7 +732,7 @@ ipcMain.on("start-song-id-only", async (event, data) => {
     queue = [{
         name: songInfo.basic_info.title,
         author: songInfo.basic_info.author,
-        imgHref: songInfo.basic_info.thumbnail[0].url,
+        imgHref: songInfo.basic_info.thumbnail?.at(-1).url,
         duration: secToMin(songInfo.basic_info.duration),
         id: songInfo.basic_info.id
     }]

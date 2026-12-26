@@ -1,6 +1,5 @@
 node_modules/
 .DS_Store
-landing/coverflow
 test.json
 test1.json
 temp/

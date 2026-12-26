@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Control</title>
+    <link rel="stylesheet" href="../common/musicbar.css">
+    <link rel="stylesheet" href="../common/slidebar.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="titlebar"></div>
+        <div class="slidebar">
+            <img src="../img/settings.svg" alt="settings" id="settings">
+            <div class="buttons">
+                <button onclick="window.location.href = '../search/index.html' ">
+                    <img src="../img/search.svg" alt="search">
+                    <p>Search</p>
+                </button>
+                <button onclick="window.location.href = '../library/index.html'">
+                    <img src="../img/library.svg" alt="library">
+                    <p>Library</p>
+                </button>
+                <button class="active">
+                    <img src="../img/coverflow.svg" alt="coverflow">
+                    <p>Coverflow</p>
+                </button>
+            </div>
+            <button id="account-btn">
+                <img src="" alt="" id="account-img">
+                <div id="scrolling-wrapper">
+                    <p id="account-name">Name</p>
+                </div>
+            </button>
+        </div>
+        <div class="wrapper-coverflow">
+            <div class="music-playback-wrapper">
+                <div class="album-photo pos-4" id="photo1" onclick="loop_from_site(1)"></div>
+                <div class="album-photo pos-3" id="photo2" onclick="loop_from_site(2)"></div>
+                <div class="album-photo pos-2" id="photo3" onclick="loop_from_site(3)"></div>
+                <div class="album-photo pos-1" id="photo4" onclick="loop_from_site(4)"></div>
+                <div class="album-photo pos0" id="photo5" onclick="loop_from_site(5)"></div>
+                <div class="album-photo pos1" id="photo6" onclick="loop_from_site(6)"></div>
+                <div class="album-photo pos2" id="photo7" onclick="loop_from_site(7)"></div>
+                <div class="album-photo pos3" id="photo8" onclick="loop_from_site(8)"></div>
+                <div class="album-photo pos4" id="photo9" onclick="loop_from_site(9)"></div>
+            </div>
+            
+            <!-- <div class="lyrics-wrapper">
+                <div class=".wrapper"></div>
+                <p class="active">Loading...</p>
+                <div class=".wrapper"></div>
+            </div> -->
+            <!-- <button class="lyrics-btn btn" onclick="lyrics()">Lyrics</button> -->
+        </div>
+        <div class="musicbar">
+            <img src="" class="bg">
+            <div class="wrapper-small">
+                <div class="control-buttons-wrapper">
+                    <button class="btn-prev" disabled></button>
+                    <button class="btn-play-pause" disabled></button>
+                    <button class="btn-next" disabled></button>
+                </div>
+                <img src="../img/no_music.png" class="album">
+                <div class="textWrapper">
+                    <h1></h1>
+                    <h2></h2>
+                </div>
+                
+                <!-- <div class="test"></div> -->
+                <button class="shuffle"></button>
+                <div class="volume-wrapper">
+                    <div class="unfilled-range"></div>
+                    <div class="filled-range"></div>
+                    <input type="range" id="volume-range-small" min="0" max="100" value="30">
+                </div>
+                <button class="volume"></button>
+                <button class="open-close"></button>
+            </div>
+            <div class="wrapper-big">
+                <div class="music-player">
+                    <img src="../img/no_music.png" class="album">
+                    <div class="timeline-wrapper">
+                        <p class="current">0.05</p>
+                        <div class="timeline-range-wrapper">
+                            <div class="unfilled-range"></div>
+                            <div class="filled-range"></div>
+                            <input type="range" id="timeline-range" min="0" max="100" value="30">
+                        </div>
+                        <p class="duration">3.55</p>
+                    </div>
+                </div>
+                <div class="queue">
+                    <div class="butons-wrapper">
+                        <div class="buttons-background">
+                            <div class="item active" id="queue-btn">
+                                <p>Queue</p>
+                            </div>
+                            <div class="item" id="lyrics-btn">
+                                <p>Lyrics</p>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="queue-list">
+                        <li class="first" draggable="false"></li>
+                        <template id="queue-song">
+                            <li class="song" draggable="true">
+                                <img src="../img/no_music.png" alt="song image" class="song-img">
+                                <img src="../img/playing.svg" class="song-img-active">
+                                <div class="textWrapper">
+                                    <h1>NameNameName</h1>
+                                    <h2>NameNameName</h2>
+                                </div>
+                                <img src="../img/delete.svg" class="delete">
+                                <img src="../img/mix.svg" class="mix">
+                                <p class="duration">2:39</p>
+                            </li>
+                        </template>
+                        <li class="btn-load-more" draggable="false">
+                            <p>Load more (Autoplay)</p>
+                        </li>
+                    </ul>
+                    <ul class="lyrics-list">
+                        <div class="wrapper"></div>
+                        <p class="active">Loading...</p>
+                        <div class="wrapper"></div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!--  -->
+    <!-- <button class="_lyrics" onclick="lyrics()">LYRICS</button> -->
+    <!--  -->
+
+    <script src="../common/musicbar.js"></script>
+    <script src="../common/sliderbar.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
